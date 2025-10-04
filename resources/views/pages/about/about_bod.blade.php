@@ -1,0 +1,190 @@
+@extends('layouts.app')
+
+@section('title', 'Board of Officers and Directors | ICOS')
+
+@section('content')
+    <div class="overflow-x-hidden">
+        <div class="flex flex-col">
+
+            <x-banner title="Board of Officers and Directors" img_path="assets/event3.png" page="About Us /"
+                breadcrumb="Board of Officers and Directors" />
+
+            <div class="container mx-auto mt-20">
+                <div class="lg:mt-[8rem] mt-10">
+                    <div
+                        class="flex flex-row items-center justify-center gap-3 lg:justify-start lg:gap-3 lg:flex lg:items-center">
+                        <img src="{{ asset('assets/aboutus-icon.png') }}" alt="aboutus-icon" class="h-5 w-7">
+                        <span class="bg-[#E94B4D]/10 w-fit text-[#E94B4D] px-4 py-2 text-xs rounded-full">
+                            Board of Officers and Directors
+                        </span>
+                    </div>
+                    <div class="flex flex-col gap-5 my-5 lg:flex-row">
+                        <div class="w-full">
+                            <div
+                                class="flex flex-col items-center w-full gap-8 text-5xl font-semibold lg:items-start lg:text-left">
+                                <div class="text-center lg:text-start">
+                                    <span class="text-[#112947] lg:text-[80px]">
+                                        Interim Officers – ICOS Philippines
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mx-3 text-center lg:text-left lg:w-full">
+                            <p class="flex flex-col space-y-3 text-sm text-justify text-gray-600 lg:text-xl">
+                                <span>ICOS-Pilipinas: Because Every Heart Deserves Attention</span>
+                                <span>
+                                    The International Cardio-Oncology Society – Pilipinas (ICOS-Pilipinas) is proud to be
+                                    led by
+                                    a
+                                    distinguished group of healthcare professionals who represent the forefront of
+                                    cardio-oncology in
+                                    the Philippines. These leaders, drawn from various medical specialties, institutions,
+                                    and
+                                    disciplines, are united by a shared mission: to safeguard the cardiovascular health of
+                                    patients
+                                    with cancer through collaborative, evidence-based, and compassionate care.
+                                </span>
+                                <span>
+                                    Their collective expertise and vision guide ICOS-Pilipinas in building an inclusive,
+                                    forward-
+                                    thinking platform for education, research, advocacy, and clinical excellence in
+                                    cardio-oncology.
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mx-auto lg:mt-[8rem] mb-10">
+                <div class="grid grid-cols-1 overflow-hidden w-fit lg:grid-cols-2 xl:grid-cols-4 lg:h-full ">
+                    @foreach ($directors as $director)
+                        <div class="text-left lg:h-[30rem] doctor-box cursor-pointer w-4/5">
+                            <div class="mx-3 doctor-image-container collapsed">
+                                <img src="{{ $director->img ? asset($director->img) : asset('assets/main-logo.png') }}"
+                                    alt="" class="object-cover lg:w-full lg:h-auto xl:w-auto xl:h-auto rounded-2xl">
+                                <div class="absolute flex gap-2 right-4 bottom-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="#17509E" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-plus-icon lucide-plus">
+                                        <path d="M5 12h14" />
+                                        <path d="M12 5v14" />
+                                    </svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="#E94B4D " stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="hidden lucide lucide-minus-icon lucide-minus">
+                                        <path d="M5 12h14" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-3 p-4 ">
+                                <span class="text-xl font-bold">{{ $director->name }}</span>
+                                <span class="text-[#295ea5]">{{ $director->position }}</span>
+                                <div class="flex flex-col gap-3 doctor-info collapsed">
+                                    {{-- <span>Institution: {{ $director->institution }}</span> --}}
+                                    <p>{{ $director->bio }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="mb-[8rem]">
+                <div class="container mx-auto">
+                    <div class="flex items-center justify-center gap-6 mx-10">
+                        <div class="bg-[#E94B4D] h-[2px] w-1/5"></div>
+                        <div class="flex opacity-80 text-nowrap">Together, the ICOS-Pilipinas leadership works tirelessly to
+                            ensure
+                            that no
+                            heart is left behind in
+                            the cancer journey.</div>
+                        <div class="bg-[#E94B4D] h-[2px] w-1/5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .doctor-box {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .doctor-image-container {
+            position: relative;
+            transition: height 0.3s ease-in-out;
+            overflow: hidden;
+        }
+
+        .doctor-image-container.expanded {
+            height: 15rem;
+            /* Half of lg:h-[19rem] */
+        }
+
+        .doctor-image-container.collapsed {
+            height: 19rem;
+            /* Full height */
+        }
+
+        .doctor-info {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            overflow: hidden;
+        }
+
+        .doctor-info.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .doctor-info.expanded {
+            max-height: 200px;
+            /* Adjust based on content height */
+            opacity: 1;
+        }
+
+        .lucide-plus-icon,
+        .lucide-minus-icon {
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const doctorBoxes = document.querySelectorAll('.doctor-box');
+
+            doctorBoxes.forEach((box) => {
+                const plusIcon = box.querySelector('.lucide-plus-icon');
+                const minusIcon = box.querySelector('.lucide-minus-icon');
+                const info = box.querySelector('.doctor-info');
+                const imageContainer = box.querySelector('.doctor-image-container');
+
+                box.addEventListener('click', () => {
+                    const isExpanded = info.classList.contains('expanded');
+
+                    if (isExpanded) {
+                        // collapse
+                        info.classList.remove('expanded');
+                        info.classList.add('collapsed');
+                        imageContainer.classList.remove('expanded');
+                        imageContainer.classList.add('collapsed');
+                        minusIcon.classList.add('hidden');
+                        plusIcon.classList.remove('hidden');
+                    } else {
+                        // expand
+                        info.classList.remove('collapsed');
+                        info.classList.add('expanded');
+                        imageContainer.classList.remove('collapsed');
+                        imageContainer.classList.add('expanded');
+                        plusIcon.classList.add('hidden');
+                        minusIcon.classList.remove('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+
+@endsection

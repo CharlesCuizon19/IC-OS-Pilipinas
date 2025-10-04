@@ -1,0 +1,125 @@
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+@php
+    $insurancePartners = [
+        ['img' => 'assets/partner1.jpg', 'alt' => 'partner1'],
+        ['img' => 'assets/partner2.jpg', 'alt' => 'partner2'],
+        ['img' => 'assets/partner3.jpg', 'alt' => 'partner3'],
+        ['img' => 'assets/partner4.jpg', 'alt' => 'partner4'],
+        ['img' => 'assets/partner5.jpg', 'alt' => 'partner5'],
+        ['img' => 'assets/partner6.jpg', 'alt' => 'partner5'],
+        ['img' => 'assets/partner7.jpg', 'alt' => 'partner5'],
+        ['img' => 'assets/partner8.jpg', 'alt' => 'partner5'],
+        ['img' => 'assets/partner9.jpg', 'alt' => 'partner5'],
+        ['img' => 'assets/partner10.jpg', 'alt' => 'partner5'],
+        ['img' => 'assets/partner11.jpg', 'alt' => 'partner5'],
+        ['img' => 'assets/partner12.jpg', 'alt' => 'partner5'],
+    ];
+    $repeatTimes = 8; // number of times to duplicate the slides
+@endphp
+
+<div class="flex flex-col items-center justify-center bg-white border border-b-[#17509E] border-t-[#17509E] py-8 gap-3">
+    <div class="flex items-center gap-3">
+        <img src="{{ asset('assets/aboutus-icon.png') }}" alt="aboutus-icon" class="w-5 h-4">
+        <span class="px-4 py-2 text-xs text-[#17509E] rounded-full bg-[#17509E]/10 w-fit">
+            In Partners With
+        </span>
+    </div>
+    <div class="mx-2 text-xs text-center text-[#17509E]">
+        We work alongside trusted partners who share our vision for better care and lasting impact.
+    </div>
+
+    <!-- Alpine initialized swiper container -->
+    <div x-data="insuranceSwiper()" x-init="init()" class="swiper insurance-swiper"
+        style="--swiper-navigation-color: #00473E; --swiper-pagination-color: #00473E;">
+        <div class="flex items-center lg:gap-10 swiper-wrapper">
+            @for ($r = 0; $r < $repeatTimes; $r++)
+                @foreach ($insurancePartners as $partner)
+                    <div class="flex items-center justify-center swiper-slide ">
+                        <img src="{{ asset($partner['img']) }}" alt="{{ $partner['alt'] }}"
+                            class="block w-44 lg:mx-auto lg:w-auto lg:h-auto" />
+                    </div>
+                @endforeach
+            @endfor
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>
+
+<style>
+    .swiper {
+        width: 100%;
+        padding: 20px 0;
+    }
+</style>
+
+<script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('insuranceSwiper', () => ({
+            swiperInstance: null,
+            rafId: null,
+            speed: 0.5, // pixels per frame
+            translate: 0,
+
+            init() {
+                this.$nextTick(() => {
+                    this.swiperInstance = new Swiper(this.$el, {
+                        slidesPerView: 3,
+                        spaceBetween: 30,
+                        loop: true,
+                        freeMode: true,
+                        freeModeMomentum: false,
+                        allowTouchMove: true,
+                        simulateTouch: true,
+                        pagination: {
+                            el: this.$el.querySelector('.swiper-pagination'),
+                            clickable: false, // disable clickable pagination for smoothness
+                        },
+                        breakpoints: {
+                            0: {
+                                slidesPerView: 1
+                            },
+                            640: {
+                                slidesPerView: 2
+                            },
+                            1024: {
+                                slidesPerView: 9
+                            },
+                        },
+                    });
+
+                    // Hide pagination if needed (optional)
+                    this.$el.querySelector('.swiper-pagination').style.display = 'none';
+
+                    // Start the smooth scrolling animation loop
+                    this.animate();
+                });
+            },
+
+            animate() {
+                this.translate -= this
+                    .speed; // decrement because translate values are negative when sliding left
+
+                // If we reached the max negative translate, reset to 0 to loop
+                if (this.translate < this.swiperInstance.maxTranslate()) {
+                    this.translate = 0;
+                }
+
+                this.swiperInstance.setTranslate(this.translate);
+
+                this.rafId = requestAnimationFrame(() => this.animate());
+            },
+
+            destroy() {
+                if (this.rafId) {
+                    cancelAnimationFrame(this.rafId);
+                }
+                if (this.swiperInstance) {
+                    this.swiperInstance.destroy(true, true);
+                    this.swiperInstance = null;
+                }
+            },
+        }));
+    });
+</script>
